@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Kacao Haus – Crafted to Indulge</title>
+  <meta name="description"
+    content="Artisanal desserts made with premium ingredients and mindful baking. Order handcrafted brownies, custom cakes, brookies, and cookies from The Kacao Haus." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- Page Loader -->
+  <div class="page-loader" id="page-loader">
+    <div class="loader-logo">
+      <img src="images/logo.png" alt="The Kacao Haus"
+        style="width:72px;height:72px;object-fit:contain;margin-bottom:12px;" />
+      <h3>The Kacao Haus</h3>
+      <div class="loader-bar"></div>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="navbar__brand">
+      <img src="images/logo.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" />
+      The <span>Kacao</span> Haus
+    </a>
+
+    <button class="navbar__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <ul class="navbar__links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="pages/menu.html">Menu</a></li>
+      <li><a href="pages/order.html" id="nav-order">Order</a></li>
+      <li><a href="pages/dashboard.html" id="nav-dashboard" style="display:none">My Orders</a></li>
+      <li><a href="pages/login.html" id="nav-login" class="btn-nav-primary">Login</a></li>
+      <li><a href="#" id="nav-logout" class="btn-nav-logout" style="display:none">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero__content">
+        <span class="hero__eyebrow">✦ Premium Artisan Desserts</span>
+        <h1 class="hero__title">The <span>Kacao</span> Haus</h1>
+        <p class="hero__tagline">Crafted to Indulge.</p>
+        <p class="hero__desc">
+          Artisanal desserts made with premium ingredients and mindful baking.
+          Each bite is a celebration of flavour, crafted fresh to order.
+        </p>
+        <div class="hero__cta">
+          <a href="pages/order.html" class="btn btn-hero">Order Now →</a>
+          <a href="pages/menu.html" class="btn btn-secondary"
+            style="color:#fff;border-color:rgba(255,255,255,0.5);">Explore
+            Menu</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll" aria-hidden="true">
+      <span>↓</span>
+      scroll
+    </div>
+  </section>
+
+  <!-- ========== ABOUT STRIP ========== -->
+  <div class="about-strip">
+    <div class="container">
+      <div class="about-strip__inner">
+        <div class="about-strip__item fade-in">
+          <strong>100%</strong>
+          <span>Handcrafted</span>
+        </div>
+        <div class="about-strip__item fade-in">
+          <strong>Fresh</strong>
+          <span>Made to Order</span>
+        </div>
+        <div class="about-strip__item fade-in">
+          <strong>Premium</strong>
+          <span>Ingredients Only</span>
+        </div>
+        <div class="about-strip__item fade-in">
+          <strong>4+</strong>
+          <span>Signature Items</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MISSION & VISION ========== -->
+  <section class="mission-vision" id="mission">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">✦ Who We Are</span>
+        <h2>Our Purpose</h2>
+        <p>More than desserts — a philosophy baked into every bite.</p>
+      </div>
+      <div class="mv-grid">
+        <!-- Mission -->
+        <div class="mv-card fade-in">
+          <div class="mv-card__icon">🎯</div>
+          <h3 class="mv-card__title">Our Mission</h3>
+          <p class="mv-card__text">
+            To craft artisanal desserts that bring genuine joy — made fresh,
+            made with heart, and made with only the finest ingredients.
+            Every order is a promise: no shortcuts, no compromises,
+            only the most indulgent experience we can possibly deliver.
+          </p>
+          <ul class="mv-card__list">
+            <li>✦ 100% handcrafted, never mass-produced</li>
+            <li>✦ Fresh-baked to order, every single time</li>
+            <li>✦ Premium ingredients, sourced with care</li>
+          </ul>
+        </div>
+        <!-- Vision -->
+        <div class="mv-card fade-in">
+          <div class="mv-card__icon">🌟</div>
+          <h3 class="mv-card__title">Our Vision</h3>
+          <p class="mv-card__text">
+            To become the most loved artisan dessert brand —
+            one where every celebration, big or small, is made sweeter
+            by The Kacao Haus. We envision a world where quality
+            baking is accessible, personal, and always memorable.
+          </p>
+          <ul class="mv-card__list">
+            <li>✦ A brand built on trust and flavour</li>
+            <li>✦ Personal touch in every custom creation</li>
+            <li>✦ Desserts that become part of your story</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== WHAT WE SELL ========== -->
+  <section class="products" id="products">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">✦ Our Menu</span>
+        <h2>What We Sell</h2>
+        <p>Every item is baked fresh and made to order. Choose your indulgence.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Brownies -->
+        <article class="card card--brownies fade-in" role="article">
+          <div class="card__img" aria-label="Brownies illustration">🍫</div>
+          <div class="card__body">
+            <h3 class="card__title">Brownies</h3>
+            <p class="card__desc">Rich, fudgy, handcrafted indulgence. Dense with premium dark chocolate in every bite.
+            </p>
+            <span class="card__badge">Bestseller ✦</span>
+          </div>
+        </article>
+
+        <!-- Custom Cakes -->
+        <article class="card card--cakes fade-in" role="article">
+          <div class="card__img" aria-label="Custom Cakes illustration">🎂</div>
+          <div class="card__body">
+            <h3 class="card__title">Custom Cakes</h3>
+            <p class="card__desc">Personalized celebration cakes made to order. Tell us your vision and we'll bake it.
+            </p>
+            <span class="card__badge">Made to Order</span>
+          </div>
+        </article>
+
+        <!-- Brookies -->
+        <article class="card card--brookies fade-in" role="article">
+          <div class="card__img" aria-label="Brookies illustration">🍪</div>
+          <div class="card__body">
+            <h3 class="card__title">Brookies</h3>
+            <p class="card__desc">The perfect fusion of brownies and cookies. Two classics, one extraordinary treat.</p>
+            <span class="card__badge">Fan Favourite ✦</span>
+          </div>
+        </article>
+
+        <!-- Cookies -->
+        <article class="card card--cookies fade-in" role="article">
+          <div class="card__img" aria-label="Cookies illustration">🍪</div>
+          <div class="card__body">
+            <h3 class="card__title">Cookies</h3>
+            <p class="card__desc">Classic and modern flavors, baked fresh daily. Crisp edges, chewy centres —
+              perfection.</p>
+            <span class="card__badge">Daily Fresh</span>
+          </div>
+        </article>
+      </div>
+
+      <div style="text-align:center;margin-top:48px;" class="fade-in">
+        <a href="pages/order.html" class="btn btn-primary">Place Your Order →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <img src="images/logo.png" alt="The Kacao Haus" class="footer__logo" />
+      <p class="footer__brand">The Kacao Haus</p>
+      <p class="footer__tagline">Crafted to Indulge.</p>
+      <hr class="footer__divider" />
+      <p class="footer__copy">&copy; 2025 The Kacao Haus. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login – The Kacao Haus</title>
+    <meta name="description"
+        content="Sign in or create an account at The Kacao Haus to place your artisan dessert orders." />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" role="navigation">
+        <a href="../index.html" class="navbar__brand">
+            <img src="../images/logo.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" />
+            The <span>Kacao</span> Haus
+        </a>
+        <ul class="navbar__links" id="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="order.html" id="nav-order">Order</a></li>
+            <li><a href="dashboard.html" id="nav-dashboard" style="display:none">My Orders</a></li>
+            <li><a href="login.html" id="nav-login" class="btn-nav-primary">Login</a></li>
+            <li><a href="#" id="nav-logout" class="btn-nav-logout" style="display:none">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========== AUTH CARD ========== -->
+    <main class="auth-page">
+        <div class="auth-card">
+
+            <!-- Logo -->
+            <div class="auth-card__logo">
+                <h2>The <span style="color:var(--accent)">Kacao</span> Haus</h2>
+                <p>Welcome — sign in to continue your sweet journey.</p>
+            </div>
+
+            <!-- Tabs -->
+            <div class="auth-tabs" role="tablist">
+                <button class="auth-tab active" id="tab-login" role="tab" aria-selected="true"
+                    aria-controls="form-login">Login</button>
+                <button class="auth-tab" id="tab-signup" role="tab" aria-selected="false"
+                    aria-controls="form-signup">Sign Up</button>
+            </div>
+
+            <!-- ====== LOGIN FORM ====== -->
+            <div id="form-login">
+                <div class="alert" id="alert-login-error" role="alert"></div>
+                <div class="alert" id="alert-login-success" role="alert"></div>
+
+                <form id="login-form" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="login-email">Email Address</label>
+                        <input class="form-control" type="email" id="login-email" placeholder="you@example.com" required
+                            autocomplete="email" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="login-password">Password</label>
+                        <input class="form-control" type="password" id="login-password" placeholder="••••••••" required
+                            autocomplete="current-password" />
+                    </div>
+                    <button class="btn btn-primary btn-full" type="submit" id="btn-login">Login</button>
+                </form>
+
+                <p style="text-align:center;margin-top:20px;font-size:0.88rem;color:var(--text-light)">
+                    Don't have an account?
+                    <button id="switch-to-signup"
+                        style="background:none;border:none;color:var(--accent);font-weight:700;cursor:pointer;">
+                        Sign Up →
+                    </button>
+                </p>
+            </div>
+
+            <!-- ====== SIGN UP FORM ====== -->
+            <div id="form-signup" style="display:none">
+                <div class="alert" id="alert-signup-error" role="alert"></div>
+                <div class="alert" id="alert-signup-success" role="alert"></div>
+
+                <form id="signup-form" novalidate>
+                    <div class="form-group">
+                        <label class="form-label" for="signup-email">Email Address</label>
+                        <input class="form-control" type="email" id="signup-email" placeholder="you@example.com"
+                            required autocomplete="email" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signup-password">Password</label>
+                        <input class="form-control" type="password" id="signup-password"
+                            placeholder="At least 6 characters" required autocomplete="new-password" />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="signup-confirm">Confirm Password</label>
+                        <input class="form-control" type="password" id="signup-confirm" placeholder="Repeat password"
+                            required autocomplete="new-password" />
+                    </div>
+                    <button class="btn btn-primary btn-full" type="submit" id="btn-signup">Create Account</button>
+                </form>
+
+                <p style="text-align:center;margin-top:20px;font-size:0.88rem;color:var(--text-light)">
+                    Already have an account?
+                    <button id="switch-to-login"
+                        style="background:none;border:none;color:var(--accent);font-weight:700;cursor:pointer;">
+                        Login →
+                    </button>
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="../js/login.js"></script>
+    <script>
+        /* Quick inline tab switch for the "switch" text buttons */
+        document.getElementById('switch-to-signup').addEventListener('click', () => {
+            document.getElementById('tab-signup').click();
+        });
+        document.getElementById('switch-to-login').addEventListener('click', () => {
+            document.getElementById('tab-login').click();
+        });
+    </script>
+</body>
+
+</html>

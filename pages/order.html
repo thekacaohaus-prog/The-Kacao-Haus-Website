@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Place Order – The Kacao Haus</title>
+    <meta name="description"
+        content="Order artisan brownies, custom cakes, brookies and cookies from The Kacao Haus." />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" role="navigation">
+        <a href="../index.html" class="navbar__brand">
+            <img src="../images/logo.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" />
+            The <span>Kacao</span> Haus
+        </a>
+
+        <button class="navbar__hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="navbar__links" id="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="order.html" id="nav-order">Order</a></li>
+            <li><a href="dashboard.html" id="nav-dashboard" style="display:none">My Orders</a></li>
+            <li><a href="login.html" id="nav-login" class="btn-nav-primary">Login</a></li>
+            <li><a href="#" id="nav-logout" class="btn-nav-logout" style="display:none">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========== ORDER PAGE ========== -->
+    <main class="order-page">
+        <div class="order-card">
+
+            <!-- Header -->
+            <div class="order-card__header">
+                <span class="section-tag">✦ Fresh Baked to Order</span>
+                <h2>Place Your Order</h2>
+                <p style="color:var(--text-light);font-size:0.9rem;">Fill in the details below and we'll bake your
+                    treats fresh.</p>
+            </div>
+
+            <!-- Guest second-order banner (shown by JS when needed) -->
+            <div id="guest-banner"
+                style="display:none;margin-bottom:20px;padding:16px 20px;background:#FFF3CD;border:1px solid #FBBF24;border-radius:10px;color:#7D5A00;font-size:0.92rem;line-height:1.6;">
+                <strong>👋 Welcome back!</strong> You've already placed a guest order.<br>
+                <a href="login.html" style="color:var(--brown);font-weight:700;text-decoration:underline;">Sign in or
+                    create a free account</a> to place another order and track all your orders in one place.
+            </div>
+
+            <!-- Error message -->
+            <div class="alert" id="order-error" role="alert"></div>
+
+            <!-- Order Form -->
+            <form id="order-form" novalidate>
+
+                <!-- Hidden fields -->
+                <input type="hidden" id="order-user-id" name="user_id" />
+                <input type="hidden" id="order-id-field" name="order_id" />
+                <input type="hidden" id="order-created" name="created_at" />
+
+                <!-- Section: Your Details -->
+                <p class="form-section-title">Your Details</p>
+
+                <div class="form-row cols-2">
+                    <div class="form-group">
+                        <label class="form-label" for="full-name">Full Name *</label>
+                        <input class="form-control" type="text" id="full-name" name="full_name" placeholder="Jane Doe"
+                            required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number *</label>
+                        <input class="form-control" type="tel" id="phone" name="phone" placeholder="+91 98765 43210"
+                            required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="order-email">Email Address *</label>
+                    <input class="form-control" type="email" id="order-email" name="email" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="address">Delivery Address *</label>
+                    <textarea class="form-control" id="address" name="address"
+                        placeholder="House No., Street, City, PIN Code" required rows="3"></textarea>
+                </div>
+
+                <!-- Section: Your Order -->
+                <p class="form-section-title">Your Order</p>
+
+                <div class="form-row cols-2">
+                    <div class="form-group">
+                        <label class="form-label" for="product">Product *</label>
+                        <select class="form-control" id="product" name="product" required>
+                            <option value="" disabled selected>Select a product…</option>
+                            <option value="Brownies">🍫 Brownies</option>
+                            <option value="Custom Cakes">🎂 Custom Cakes</option>
+                            <option value="Brookies">🍪 Brookies</option>
+                            <option value="Cookies">🍪 Cookies</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="quantity">Quantity *</label>
+                        <input class="form-control" type="number" id="quantity" name="quantity" min="1" max="100"
+                            value="1" required />
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="delivery-date">Preferred Delivery Date *</label>
+                    <input class="form-control" type="date" id="delivery-date" name="delivery_date" required />
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="instructions">Special Instructions
+                        <span style="font-weight:400;color:var(--text-light)">(optional)</span>
+                    </label>
+                    <textarea class="form-control" id="instructions" name="instructions"
+                        placeholder="Allergies, flavor preferences, custom messages…" rows="3"></textarea>
+                </div>
+
+                <!-- Submit -->
+                <button class="btn btn-primary btn-full" type="submit" id="btn-place-order"
+                    style="margin-top:8px;font-size:1.05rem;">
+                    Place Order
+                </button>
+
+                <p style="text-align:center;margin-top:16px;font-size:0.8rem;color:var(--text-light)">
+                    🔒 Your information is securely stored and never shared.
+                </p>
+            </form>
+
+        </div>
+    </main>
+
+    <script type="module" src="../js/order.js"></script>
+    <script>
+        /* Mobile hamburger */
+        document.getElementById('hamburger')?.addEventListener('click', function () {
+            document.getElementById('nav-links').classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders – The Kacao Haus</title>
+    <meta name="description" content="View your order history at The Kacao Haus." />
+    <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" role="navigation">
+        <a href="../index.html" class="navbar__brand">
+            <img src="../images/logo.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" />
+            The <span>Kacao</span> Haus
+        </a>
+
+        <button class="navbar__hamburger" id="hamburger" aria-label="Toggle menu">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="navbar__links" id="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="order.html" id="nav-order">Order</a></li>
+            <li><a href="dashboard.html" id="nav-dashboard" style="display:none">My Orders</a></li>
+            <li><a href="login.html" id="nav-login" class="btn-nav-primary">Login</a></li>
+            <li><a href="#" id="nav-logout" class="btn-nav-logout" style="display:none">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========== DASHBOARD ========== -->
+    <main class="dashboard-page">
+        <div class="container">
+
+            <!-- Page heading -->
+            <div class="dashboard-header">
+                <span class="section-tag">✦ Account</span>
+                <h2>My Orders</h2>
+            </div>
+
+            <!-- User welcome card -->
+            <div class="user-welcome">
+                <div class="user-avatar" id="user-avatar" aria-hidden="true">U</div>
+                <div class="user-info">
+                    <h4>Welcome back!</h4>
+                    <p id="user-email">Loading…</p>
+                </div>
+                <div style="margin-left:auto;display:flex;align-items:center;gap:12px;">
+                    <span style="font-size:0.85rem;color:var(--text-light)">
+                        <strong id="order-count">—</strong> order(s)
+                    </span>
+                    <a href="order.html" class="btn btn-primary" style="padding:10px 24px;font-size:0.9rem;">
+                        + New Order
+                    </a>
+                </div>
+            </div>
+
+            <!-- Empty state (hidden until needed) -->
+            <div class="empty-state" id="empty-state" style="display:none;">
+                <div class="icon">🍫</div>
+                <h3>No Orders Yet</h3>
+                <p>You haven't placed any orders. Start your sweet journey!</p>
+                <a href="order.html" class="btn btn-primary">Place First Order →</a>
+            </div>
+
+            <!-- Orders table -->
+            <div class="orders-table-wrap">
+                <table class="orders-table" aria-label="Order history">
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Delivery Date</th>
+                            <th>Ordered On</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-body">
+                        <!-- Skeleton loading rows -->
+                        <tr id="skeleton-rows">
+                            <td colspan="6">
+                                <div class="skeleton skeleton-row" style="margin:12px 0;"></div>
+                                <div class="skeleton skeleton-row" style="margin:12px 0;"></div>
+                                <div class="skeleton skeleton-row" style="margin:12px 0;"></div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <script type="module" src="../js/dashboard.js"></script>
+    <script>
+        document.getElementById('hamburger')?.addEventListener('click', function () {
+            document.getElementById('nav-links').classList.toggle('open');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu – The Kacao Haus</title>
+    <meta name="description"
+        content="Explore The Kacao Haus full menu — handcrafted brownies, custom cakes, brookies, and cookies. Made fresh to order with premium ingredients." />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+        /* ── Menu Page Specific Styles ───────────────────────── */
+        .menu-hero {
+            background:
+                linear-gradient(135deg, rgba(74, 32, 24, 0.92) 0%, rgba(107, 58, 42, 0.80) 50%, rgba(200, 149, 108, 0.45) 100%),
+                url('../images/hero-bg.jpg') center/cover no-repeat;
+            min-height: 340px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 24px 60px;
+            position: relative;
+        }
+
+        .menu-hero__content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .menu-hero__eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--accent-light);
+            margin-bottom: 18px;
+            padding: 5px 16px;
+            border: 1px solid rgba(200, 149, 108, 0.45);
+            border-radius: var(--radius-pill);
+        }
+
+        .menu-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 5vw, 4rem);
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .menu-hero h1 span {
+            color: var(--accent-light);
+            font-style: italic;
+        }
+
+        .menu-hero p {
+            color: rgba(255, 248, 240, 0.85);
+            font-size: 1.05rem;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+
+        /* Category nav pills */
+        .menu-nav {
+            background: var(--white);
+            border-bottom: 1px solid var(--beige);
+            position: sticky;
+            top: 70px;
+            z-index: 900;
+            padding: 0 24px;
+        }
+
+        .menu-nav__inner {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: flex;
+            gap: 4px;
+            overflow-x: auto;
+            padding: 12px 0;
+            scrollbar-width: none;
+        }
+
+        .menu-nav__inner::-webkit-scrollbar {
+            display: none;
+        }
+
+        .menu-pill {
+            flex-shrink: 0;
+            padding: 8px 22px;
+            border-radius: var(--radius-pill);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            background: var(--beige);
+            color: var(--text-mid);
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .menu-pill:hover,
+        .menu-pill.active {
+            background: var(--brown);
+            color: var(--white);
+        }
+
+        /* Menu sections */
+        .menu-page {
+            background: var(--cream);
+        }
+
+        .menu-section {
+            padding: 72px 0;
+        }
+
+        .menu-section:nth-child(even) {
+            background: var(--beige);
+        }
+
+        .menu-section-header {
+            margin-bottom: 48px;
+        }
+
+        .menu-section-header .icon {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .menu-section-header h2 {
+            margin-bottom: 10px;
+        }
+
+        .menu-section-header p {
+            max-width: 560px;
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.75;
+        }
+
+        .menu-section-header .badge-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 14px;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: var(--radius-pill);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .tag--bestseller {
+            background: #FFF3CD;
+            color: #7D5A00;
+        }
+
+        .tag--veg {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+
+        .tag--custom {
+            background: var(--beige);
+            color: var(--accent);
+            border: 1px solid var(--accent-light);
+        }
+
+        .tag--new {
+            background: #EDE7F6;
+            color: #5E35B1;
+        }
+
+        /* Item grid */
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        /* Item card */
+        .item-card {
+            background: var(--white);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .item-card__thumb {
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            position: relative;
+        }
+
+        /* thumb gradients per category */
+        .thumb--brownie {
+            background: linear-gradient(135deg, #5C2E0F, #8B4513, #C8703A);
+        }
+
+        .thumb--cake {
+            background: linear-gradient(135deg, #4A2018, #7B3D2A, #C8956C);
+        }
+
+        .thumb--brookie {
+            background: linear-gradient(135deg, #3D2010, #6B3A2A, #9B6B45);
+        }
+
+        .thumb--cookie {
+            background: linear-gradient(135deg, #7A4520, #B8743A, #E0A870);
+        }
+
+        .item-card__badges {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .item-card__body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .item-card__name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--brown-dark);
+            margin-bottom: 6px;
+        }
+
+        .item-card__desc {
+            font-size: 0.88rem;
+            color: var(--text-light);
+            line-height: 1.65;
+            margin-bottom: 14px;
+            flex: 1;
+        }
+
+        .item-card__meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-top: 14px;
+            border-top: 1px solid var(--beige);
+        }
+
+        .item-card__price {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--brown);
+        }
+
+        .item-card__size {
+            font-size: 0.78rem;
+            color: var(--text-light);
+        }
+
+        .item-card__order {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 18px;
+            border-radius: var(--radius-pill);
+            background: var(--brown);
+            color: var(--white);
+            font-size: 0.82rem;
+            font-weight: 700;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .item-card__order:hover {
+            background: var(--brown-dark);
+            transform: translateY(-1px);
+        }
+
+        /* Info note */
+        .menu-note {
+            margin-top: 40px;
+            background: var(--white);
+            border-left: 4px solid var(--accent);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 16px 20px;
+            font-size: 0.9rem;
+            color: var(--text-mid);
+            max-width: 700px;
+        }
+
+        .menu-note strong {
+            color: var(--brown-dark);
+        }
+
+        /* CTA banner */
+        .menu-cta {
+            background: var(--brown-dark);
+            padding: 80px 24px;
+            text-align: center;
+        }
+
+        .menu-cta h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--white);
+            margin-bottom: 12px;
+        }
+
+        .menu-cta p {
+            color: rgba(255, 248, 240, 0.75);
+            margin-bottom: 32px;
+            font-size: 1rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .items-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-section {
+                padding: 52px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Page Loader -->
+    <div class="page-loader" id="page-loader">
+        <div class="loader-logo">
+            <img src="../images/logo.png" alt="The Kacao Haus"
+                style="width:72px;height:72px;object-fit:contain;margin-bottom:12px;" />
+            <h3>The Kacao Haus</h3>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <a href="../index.html" class="navbar__brand">
+            <img src="../images/logo.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" />
+            The <span>Kacao</span> Haus
+        </a>
+
+        <button class="navbar__hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="navbar__links" id="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="menu.html" class="btn-nav-primary" style="background:var(--accent);">Menu</a></li>
+            <li><a href="order.html" id="nav-order">Order</a></li>
+            <li><a href="dashboard.html" id="nav-dashboard" style="display:none">My Orders</a></li>
+            <li><a href="login.html" id="nav-login" class="btn-nav-primary">Login</a></li>
+            <li><a href="#" id="nav-logout" class="btn-nav-logout" style="display:none">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <div class="menu-hero">
+        <div class="menu-hero__content fade-in">
+            <span class="menu-hero__eyebrow">✦ Full Menu</span>
+            <h1>Our <span>Handcrafted</span> Menu</h1>
+            <p>Every item is baked fresh on order with premium ingredients. Pick your indulgence — we'll handle the
+                rest.</p>
+        </div>
+    </div>
+
+    <!-- ========== CATEGORY NAV ========== -->
+    <div class="menu-nav">
+        <div class="menu-nav__inner">
+            <a href="#brownies" class="menu-pill active">🍫 Brownies</a>
+            <a href="#cakes" class="menu-pill">🎂 Custom Cakes</a>
+            <a href="#brookies" class="menu-pill">🍪 Brookies</a>
+            <a href="#cookies" class="menu-pill">🍪 Cookies</a>
+        </div>
+    </div>
+
+    <main class="menu-page">
+
+        <!-- ══════════════════════════════════════
+         SECTION 1 — BROWNIES
+    ══════════════════════════════════════ -->
+        <section class="menu-section" id="brownies">
+            <div class="container">
+                <div class="menu-section-header fade-in">
+                    <span class="icon">🍫</span>
+                    <h2>Brownies</h2>
+                    <p>
+                        Our signature brownies are dense, fudgy, and deeply chocolatey — never cakey.
+                        Made with premium dark Belgian chocolate, real butter, and farm eggs.
+                        Baked fresh to order so every bite is as good as it gets.
+                    </p>
+                    <div class="badge-row">
+                        <span class="tag tag--bestseller">⭐ Bestseller</span>
+                        <span class="tag tag--veg">🌿 Vegetarian</span>
+                    </div>
+                </div>
+
+                <div class="items-grid">
+
+                    <!-- Classic Fudge Brownie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--brownie">
+                            🍫
+                            <div class="item-card__badges">
+                                <span class="tag tag--bestseller">Bestseller</span>
+                            </div>
+                        </div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Classic Fudge Brownie</div>
+                            <div class="item-card__desc">
+                                The original. Rich, gooey, deep dark chocolate with a shiny crackle top.
+                                Made with 70% Belgian dark chocolate, brown butter, and a pinch of sea salt.
+                                Every bite melts as intended.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹180</div>
+                                    <div class="item-card__size">Per piece · Box of 4 / 6 / 9</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Nutella Swirl Brownie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--brownie">🌀</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Nutella Swirl Brownie</div>
+                            <div class="item-card__desc">
+                                Our fudge brownie base with generous swirls of Nutella folded in before baking.
+                                Creates pockets of hazelnut richness in every slice. A certified crowd-pleaser.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹200</div>
+                                    <div class="item-card__size">Per piece · Box of 4 / 6 / 9</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Walnut Brownie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--brownie">🥜</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Walnut Brownie</div>
+                            <div class="item-card__desc">
+                                Classic fudge base loaded with crunchy, toasted California walnuts.
+                                The contrast of soft chocolate and nutty crunch makes this a forever favourite.
+                                Great for gifting.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹190</div>
+                                    <div class="item-card__size">Per piece · Box of 4 / 6 / 9</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Cheesecake Brownie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__badges"
+                            style="position:relative; top:auto; left:auto; margin-bottom:8px;">
+                            <span class="tag tag--new">✨ New</span>
+                        </div>
+                        <div class="item-card__thumb thumb--brownie"
+                            style="border-radius: var(--radius-md) var(--radius-md) 0 0;">🧀</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Cheesecake Brownie</div>
+                            <div class="item-card__desc">
+                                A silky, tangy cream cheese layer marbled into our dark chocolate fudge brownie.
+                                Two textures, two flavours — one unforgettable bite.
+                                Perfect for birthday boxes.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹220</div>
+                                    <div class="item-card__size">Per piece · Box of 4 / 6</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="menu-note fade-in">
+                    <strong>📦 Packaging:</strong> All brownies are individually wrapped and packed in our branded kraft
+                    box.
+                    Minimum order: 4 pieces. Custom boxes for 6 and 9 pieces available. Orders require 24–48 hrs notice.
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+         SECTION 2 — CUSTOM CAKES
+    ══════════════════════════════════════ -->
+        <section class="menu-section" id="cakes">
+            <div class="container">
+                <div class="menu-section-header fade-in">
+                    <span class="icon">🎂</span>
+                    <h2>Custom Cakes</h2>
+                    <p>
+                        From intimate birthday cakes to grand celebration tiers — every cake from The Kacao Haus is made
+                        to order and made to your vision.
+                        Share your idea and we'll design a cake that's as beautiful as it is delicious.
+                    </p>
+                    <div class="badge-row">
+                        <span class="tag tag--custom">🎨 Fully Customisable</span>
+                        <span class="tag tag--veg">🌿 Vegetarian</span>
+                    </div>
+                </div>
+
+                <div class="items-grid">
+
+                    <!-- Classic Chocolate Cake -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--cake">
+                            🍫
+                            <div class="item-card__badges">
+                                <span class="tag tag--bestseller">Most Popular</span>
+                            </div>
+                        </div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Classic Chocolate Cake</div>
+                            <div class="item-card__desc">
+                                Moist layers of dark chocolate sponge filled and frosted with rich chocolate ganache.
+                                Deeply chocolatey, not too sweet. Available in single or double-layer.
+                                Can be customised with a message topper.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹850</div>
+                                    <div class="item-card__size">500g / 1kg / 2kg</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Red Velvet Cake -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--cake">🎂</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Red Velvet Cake</div>
+                            <div class="item-card__desc">
+                                Velvety crimson sponge layered with our signature cream cheese frosting.
+                                Subtle cocoa notes, perfectly tangy — a timeless celebration cake.
+                                Ideal for anniversaries and birthdays.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹950</div>
+                                    <div class="item-card__size">500g / 1kg / 2kg</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Vanilla Bean Cake -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--cake">✨</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Vanilla Bean Cake</div>
+                            <div class="item-card__desc">
+                                Light, fluffy vanilla sponge made with real Madagascar vanilla beans.
+                                Frosted with smooth vanilla buttercream and finished with sprinkles or fresh florals.
+                                A blank canvas for custom decorations.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹800</div>
+                                    <div class="item-card__size">500g / 1kg / 2kg</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Fully Custom Cake -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--cake">
+                            🎨
+                            <div class="item-card__badges">
+                                <span class="tag tag--custom">Bespoke</span>
+                            </div>
+                        </div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Fully Custom Cake</div>
+                            <div class="item-card__desc">
+                                Your cake, your way. Tell us the occasion, the theme, the flavors, the size.
+                                We'll design and bake it from scratch — including custom fondant, florals, tiers, and
+                                more.
+                                Pricing based on complexity.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">Price on Request</div>
+                                    <div class="item-card__size">Any size · Any theme</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Enquire →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="menu-note fade-in">
+                    <strong>⏰ Lead Time:</strong> Custom cakes require a minimum of <strong>48–72 hours</strong> advance
+                    notice.
+                    For elaborate designs, please reach out at least 5 days prior.
+                    We'll confirm your order details over WhatsApp.
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+         SECTION 3 — BROOKIES
+    ══════════════════════════════════════ -->
+        <section class="menu-section" id="brookies">
+            <div class="container">
+                <div class="menu-section-header fade-in">
+                    <span class="icon">🍪</span>
+                    <h2>Brookies</h2>
+                    <p>
+                        The ultimate hybrid dessert. A thick, chewy chocolate chip cookie dough sits perfectly atop our
+                        dense fudge brownie batter — baked together into one irresistible square.
+                        Two classics. One extraordinary bite.
+                    </p>
+                    <div class="badge-row">
+                        <span class="tag tag--bestseller">⭐ Fan Favourite</span>
+                        <span class="tag tag--veg">🌿 Vegetarian</span>
+                    </div>
+                </div>
+
+                <div class="items-grid">
+
+                    <!-- OG Brookie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--brookie">
+                            🍪
+                            <div class="item-card__badges">
+                                <span class="tag tag--bestseller">Fan Fav</span>
+                            </div>
+                        </div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">OG Brookie</div>
+                            <div class="item-card__desc">
+                                The original Kacao Haus brookie. Fudge brownie base topped with choco-chip cookie dough.
+                                Two layers baked into one perfect square — gooey brownie bottom, chewy cookie top.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹210</div>
+                                    <div class="item-card__size">Per piece · Box of 4 / 6</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Nutella Brookie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--brookie">🌰</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Nutella Brookie</div>
+                            <div class="item-card__desc">
+                                Nutella swirled brownie base paired with a hazelnut-loaded cookie top.
+                                Hazelnut in both layers — double the indulgence, double the smiles.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹230</div>
+                                    <div class="item-card__size">Per piece · Box of 4 / 6</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Walnut Brookie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--brookie">🥜</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Walnut Brookie</div>
+                            <div class="item-card__desc">
+                                Walnut brownie base with an oatmeal-walnut cookie top for extra texture.
+                                If you love a bit of crunch in every layer, this is your match.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹220</div>
+                                    <div class="item-card__size">Per piece · Box of 4 / 6</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="menu-note fade-in">
+                    <strong>🎁 Gift Boxes:</strong> Brookies make for the perfect gift.
+                    Order a mixed gift box of 6 with a personalised note — we'll wrap it with love. Reach out via the
+                    order form.
+                </div>
+            </div>
+        </section>
+
+        <!-- ══════════════════════════════════════
+         SECTION 4 — COOKIES
+    ══════════════════════════════════════ -->
+        <section class="menu-section" id="cookies">
+            <div class="container">
+                <div class="menu-section-header fade-in">
+                    <span class="icon">🍪</span>
+                    <h2>Cookies</h2>
+                    <p>
+                        Crispy golden edges. Thick, soft centres. Real butter. Zero shortcuts.
+                        Our cookies are baked fresh — never pre-baked and stored. They arrive exactly as they should:
+                        warm and perfect.
+                    </p>
+                    <div class="badge-row">
+                        <span class="tag tag--veg">🌿 Vegetarian</span>
+                        <span class="tag tag--new">✨ Daily Fresh</span>
+                    </div>
+                </div>
+
+                <div class="items-grid">
+
+                    <!-- Choco Chip Cookie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--cookie">
+                            🍪
+                            <div class="item-card__badges">
+                                <span class="tag tag--bestseller">Classic Pick</span>
+                            </div>
+                        </div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Choco Chip Cookie</div>
+                            <div class="item-card__desc">
+                                Brown butter cookie dough packed with premium dark and milk chocolate chips.
+                                Slightly crisp on the edges, perfectly gooey in the centre.
+                                The cookie that started it all for us.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹120</div>
+                                    <div class="item-card__size">Per piece · Box of 6 / 12</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Double Choco Cookie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--cookie">🖤</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Double Chocolate Cookie</div>
+                            <div class="item-card__desc">
+                                A rich cocoa cookie base loaded with dark chocolate chips.
+                                For the true chocolate lover — intense, fudgy, and deeply satisfying.
+                                Goes brilliantly with milk or coffee.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹130</div>
+                                    <div class="item-card__size">Per piece · Box of 6 / 12</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Peanut Butter Cookie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--cookie">🥜</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Peanut Butter Cookie</div>
+                            <div class="item-card__desc">
+                                Thick, chewy cookies made with 100% natural peanut butter and rolled in sugar.
+                                Topped with a chocolate drizzle. Salty-sweet perfection in every bite.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹130</div>
+                                    <div class="item-card__size">Per piece · Box of 6 / 12</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Oatmeal Raisin Cookie -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--cookie">🌾</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Oatmeal Raisin Cookie</div>
+                            <div class="item-card__desc">
+                                Hearty rolled oats, plump raisins, and warm cinnamon in a chewy brown butter cookie.
+                                Wholesome yet indulgent. Our most requested cookie for gifting hampers.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹120</div>
+                                    <div class="item-card__size">Per piece · Box of 6 / 12</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- White Choco Macadamia -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--cookie">
+                            🤍
+                            <div class="item-card__badges">
+                                <span class="tag tag--new">New</span>
+                            </div>
+                        </div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">White Choco Macadamia</div>
+                            <div class="item-card__desc">
+                                Creamy white chocolate melted into our buttery cookie dough, studded with whole
+                                macadamia nuts.
+                                Sweet, buttery, crunchsome. A premium pick for those who like something a little extra.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹150</div>
+                                    <div class="item-card__size">Per piece · Box of 6 / 12</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Cookie Box Mix -->
+                    <article class="item-card fade-in">
+                        <div class="item-card__thumb thumb--cookie">🎁</div>
+                        <div class="item-card__body">
+                            <div class="item-card__name">Cookie Gift Box (Mix)</div>
+                            <div class="item-card__desc">
+                                Can't pick just one? Build your own mixed cookie box.
+                                Choose 6 or 12 cookies across any flavours you like.
+                                Comes in our signature gift wrapping — perfect for any occasion.
+                            </div>
+                            <div class="item-card__meta">
+                                <div>
+                                    <div class="item-card__price">From ₹680</div>
+                                    <div class="item-card__size">Box of 6 / Box of 12</div>
+                                </div>
+                                <a href="order.html" class="item-card__order">Order →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="menu-note fade-in">
+                    <strong>🕐 Freshness Guarantee:</strong> All cookies are baked and dispatched on the same day.
+                    We do not store pre-baked products. Best enjoyed within 3 days of delivery when stored in an
+                    airtight container.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CTA ========== -->
+        <div class="menu-cta">
+            <div class="container">
+                <h2>Ready to Order?</h2>
+                <p>Everything is made fresh, just for you. Place your order with 24–48 hrs notice.</p>
+                <a href="order.html" class="btn btn-hero">Place Your Order →</a>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer__brand">The Kacao Haus</p>
+            <p class="footer__tagline">Crafted to Indulge.</p>
+            <hr class="footer__divider" />
+            <p class="footer__copy">&copy; 2025 The Kacao Haus. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Page loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('page-loader');
+            if (loader) { loader.classList.add('hidden'); }
+        });
+
+        // Hamburger toggle
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        if (hamburger && navLinks) {
+            hamburger.addEventListener('click', () => {
+                const isOpen = navLinks.classList.toggle('open');
+                hamburger.setAttribute('aria-expanded', isOpen);
+            });
+        }
+
+        // Fade-in on scroll
+        const observer = new IntersectionObserver(
+            entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+            { threshold: 0.12 }
+        );
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Category nav active state on scroll
+        const sections = document.querySelectorAll('section[id]');
+        const pills = document.querySelectorAll('.menu-pill');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => {
+                if (window.scrollY >= s.offsetTop - 160) current = s.getAttribute('id');
+            });
+            pills.forEach(p => {
+                p.classList.toggle('active', p.getAttribute('href') === `#${current}`);
+            });
+        });
+    </script>
+</body>
+
+</html>
