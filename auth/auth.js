@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  THE KACAO HAUS — Auth Logic
+ *  THE KACAO HAUS — Auth Logic (Firebase)
  *  auth/auth.js
  * ============================================================
  *  Handles: sign up, sign in, sign out, session check,
@@ -8,30 +8,61 @@
  * ============================================================
  */
 
-import { supabase } from '../js/supabase-config.js';
+import { auth } from '../js/firebase-config.js';
+import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    updateProfile,
+    signOut as firebaseSignOut,
+    onAuthStateChanged,
+} from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-auth.js';
+
+/* ---- Helper: get current user as a Promise -------------- */
+/*  Waits for Firebase to restore auth state before resolving */
+function getCurrentUser() {
+    return new Promise((resolve) => {
+        const unsub = onAuthStateChanged(auth, (user) => {
+            unsub();
+            resolve(user);
+        });
+    });
+}
 
 /* ---- Sign Up -------------------------------------------- */
-export async function signUp(email, password) {
-    const { data, error } = await supabase.auth.signUp({ email, password });
-    return { data, error };
+export async function signUp(email, password, fullName) {
+    try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        // Save the full name as displayName so it shows on the dashboard
+        if (fullName) {
+            await updateProfile(cred.user, { displayName: fullName.trim() });
+        }
+        return { data: cred.user, error: null };
+    } catch (err) {
+        return { data: null, error: err };
+    }
 }
 
 /* ---- Sign In -------------------------------------------- */
 export async function signIn(email, password) {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password });
-    return { data, error };
+    try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        return { data: cred.user, error: null };
+    } catch (err) {
+        return { data: null, error: err };
+    }
 }
 
 /* ---- Sign Out ------------------------------------------- */
 export async function signOut() {
-    await supabase.auth.signOut();
+    await firebaseSignOut(auth);
     window.location.href = getRoot() + 'index.html';
 }
 
-/* ---- Get Current Session -------------------------------- */
+/* ---- Get Current Session (returns user or null) --------- */
 export async function getSession() {
-    const { data: { session } } = await supabase.auth.getSession();
-    return session;
+    const user = await getCurrentUser();
+    /* Return a session-like object so existing code keeps working */
+    return user ? { user: { id: user.uid, email: user.email, uid: user.uid, displayName: user.displayName } } : null;
 }
 
 /* ---- Get Current User ----------------------------------- */
@@ -46,7 +77,8 @@ export async function getUser() {
 export async function requireAuth() {
     const session = await getSession();
     if (!session) {
-        window.location.href = getRoot() + 'pages/login.html?redirect=' + encodeURIComponent(window.location.href);
+        window.location.href =
+            getRoot() + 'pages/login.html?redirect=' + encodeURIComponent(window.location.href);
         return null;
     }
     return session;

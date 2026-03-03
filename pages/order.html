@@ -15,7 +15,7 @@
     <!-- ========== NAVBAR ========== -->
     <nav class="navbar" role="navigation">
         <a href="../index.html" class="navbar__brand">
-            <img src="../images/logo.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" />
+            <img src="../images/logo.png" alt="Logo" style="width:60px;height:60px;object-fit:contain;" />
             The <span>Kacao</span> Haus
         </a>
 
@@ -99,10 +99,11 @@
                         <label class="form-label" for="product">Product *</label>
                         <select class="form-control" id="product" name="product" required>
                             <option value="" disabled selected>Select a product…</option>
-                            <option value="Brownies">🍫 Brownies</option>
-                            <option value="Custom Cakes">🎂 Custom Cakes</option>
-                            <option value="Brookies">🍪 Brookies</option>
-                            <option value="Cookies">🍪 Cookies</option>
+                            <option value="Choco Walnut Brownie">🍫 Choco Walnut Brownie</option>
+                            <option value="Hazelnut Brownies">🍫 Hazelnut Brownies</option>
+                            <option value="Customised Cakes">🎂 Customised Cakes</option>
+                            <option value="Brookie">🍪 Brookie</option>
+                            <option value="Chocolate Cake Tub">🍪 Chocolate Cake Tub</option>
                         </select>
                     </div>
                     <div class="form-group">
@@ -117,12 +118,42 @@
                     <input class="form-control" type="date" id="delivery-date" name="delivery_date" required />
                 </div>
 
+                <!-- Customisation Notice -->
+                <div style="
+                    margin-bottom: 12px;
+                    padding: 14px 18px;
+                    background: linear-gradient(135deg, #FFF8EE, #FFF3E0);
+                    border-left: 4px solid #C0853A;
+                    border-radius: 0 10px 10px 0;
+                    font-size: 0.88rem;
+                    color: #5C3A00;
+                    line-height: 1.7;
+                ">
+                    <strong>✏️ Customisation Notice:</strong> For any customisation on
+                    <strong>Brownies, Cakes, Brookies</strong> or <strong>Chocolate Cake Tubs</strong> —
+                    please <strong>strictly mention your requirements</strong> in the Special Instructions box below.
+                </div>
+
                 <div class="form-group">
                     <label class="form-label" for="instructions">Special Instructions
                         <span style="font-weight:400;color:var(--text-light)">(optional)</span>
                     </label>
                     <textarea class="form-control" id="instructions" name="instructions"
-                        placeholder="Allergies, flavor preferences, custom messages…" rows="3"></textarea>
+                        placeholder="e.g. Extra crunchy walnuts, custom message on cake, specific frosting colour, eggless confirmation, allergies…"
+                        rows="4"></textarea>
+                </div>
+
+                <!-- Important Notice -->
+                <div
+                    style="margin-top:20px;padding:16px 20px;background:#FFF8E7;border:2px solid #C0853A;border-radius:12px;color:#5C3A00;font-size:0.9rem;line-height:1.7;">
+                    <p style="margin:0 0 6px 0;font-weight:700;font-size:1rem;">📍 Important — Please Read Before
+                        Ordering</p>
+                    <ul style="margin:0;padding-left:18px;">
+                        <li>We currently deliver <strong>only within Mumbai, Navi-Mumbai and Thane.</strong></li>
+                        <li>Orders placed outside these areas will <strong>not be accepted.</strong></li>
+                        <li>Payment is taken <strong>in advance</strong> — our team will call you for confirmation and
+                            collect payment before your order is prepared.</li>
+                    </ul>
                 </div>
 
                 <!-- Submit -->

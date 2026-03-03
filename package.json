@@ -1,0 +1,9 @@
+{
+  "name": "the-kacao-haus-website",
+  "version": "1.0.0",
+  "description": "The Kacao Haus — Artisan Chocolate Website",
+  "scripts": {
+    "start": "npx serve . -p 5500",
+    "deploy": "firebase deploy --only hosting"
+  }
+}

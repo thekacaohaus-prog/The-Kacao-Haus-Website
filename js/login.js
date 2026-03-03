@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     /* --- Sign Up Form ---------------------------------------- */
     document.getElementById('signup-form').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const fullName = document.getElementById('signup-name').value.trim();
         const email = document.getElementById('signup-email').value.trim();
         const password = document.getElementById('signup-password').value;
         const confirm = document.getElementById('signup-confirm').value;
@@ -78,6 +79,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         clearAlerts();
 
+        if (!fullName) {
+            showAlert('alert-signup-error', 'Please enter your full name.');
+            return;
+        }
         if (password !== confirm) {
             showAlert('alert-signup-error', 'Passwords do not match. Please try again.');
             return;
@@ -89,14 +94,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         setLoading(btn, true, 'Creating account…');
 
-        const { error } = await signUp(email, password);
+        const { error } = await signUp(email, password, fullName);
 
         if (error) {
             showAlert('alert-signup-error', friendlyError(error.message));
             setLoading(btn, false, 'Create Account');
         } else {
             showAlert('alert-signup-success',
-                '✓ Account created! Check your email to confirm, then log in.',
+                '✓ Account created! You can now log in.',
                 'success');
             setLoading(btn, false, 'Create Account');
         }

@@ -1,6 +1,6 @@
 /**
  * ============================================================
- *  THE KACAO HAUS — Order Page Script
+ *  THE KACAO HAUS — Order Page Script (Firebase)
  *  js/order.js
  * ============================================================
  *  Guest policy:
@@ -10,8 +10,16 @@
  * ============================================================
  */
 
-import { supabase } from '../js/supabase-config.js';
+import { db } from '../js/firebase-config.js';
 import { getSession, updateNavbar } from '../auth/auth.js';
+import {
+    collection,
+    addDoc,
+} from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
+
+// ▼ Make.com Webhook URL — sends you an email on every new order ▼
+const MAKE_WEBHOOK_URL = 'https://hook.us2.make.com/c96rw48zc92leihmbrwh34u4e89ngm5j';
+// ▲ Make.com Webhook URL ▲
 
 const GUEST_KEY = 'kh_guest_ordered';
 
@@ -92,29 +100,16 @@ document.addEventListener('DOMContentLoaded', async () => {
             /* First guest order — allow it */
             setLoading(true);
 
-            const orderData = {
-                user_id: null,
-                order_id: document.getElementById('order-id-field').value,
-                email: emailField ? emailField.value.trim() : '',
-                full_name: document.getElementById('full-name').value.trim(),
-                phone: document.getElementById('phone').value.trim(),
-                address: document.getElementById('address').value.trim(),
-                product: document.getElementById('product').value,
-                quantity: parseInt(document.getElementById('quantity').value),
-                delivery_date: document.getElementById('delivery-date').value,
-                instructions: document.getElementById('instructions').value.trim(),
-                created_at: document.getElementById('order-created').value,
-            };
+            const orderData = buildOrderData(null, emailField ? emailField.value.trim() : '');
 
-            const { error } = await supabase.from('orders').insert([orderData]);
-
-            if (error) {
-                showMsg(errMsg, '⚠ ' + (error.message || 'Something went wrong. Please try again.'), 'error');
-                setLoading(false);
-            } else {
-                /* Mark that this device has placed a guest order */
+            try {
+                await addDoc(collection(db, 'orders'), orderData);
                 localStorage.setItem(GUEST_KEY, '1');
+                await notifyOwner(orderData);
                 window.location.href = `./success.html?order_id=${orderData.order_id}`;
+            } catch (err) {
+                showMsg(errMsg, '⚠ ' + (err.message || 'Something went wrong. Please try again.'), 'error');
+                setLoading(false);
             }
 
         } else {
@@ -125,34 +120,51 @@ document.addEventListener('DOMContentLoaded', async () => {
             document.getElementById('order-user-id').value = user.id;
             if (emailField) emailField.value = user.email;
 
-            const orderData = {
-                user_id: user.id,
-                order_id: document.getElementById('order-id-field').value,
-                email: user.email,
-                full_name: document.getElementById('full-name').value.trim(),
-                phone: document.getElementById('phone').value.trim(),
-                address: document.getElementById('address').value.trim(),
-                product: document.getElementById('product').value,
-                quantity: parseInt(document.getElementById('quantity').value),
-                delivery_date: document.getElementById('delivery-date').value,
-                instructions: document.getElementById('instructions').value.trim(),
-                created_at: document.getElementById('order-created').value,
-            };
+            const orderData = buildOrderData(user.id, user.email);
 
-            const { error } = await supabase.from('orders').insert([orderData]);
-
-            if (error) {
-                showMsg(errMsg, '⚠ ' + (error.message || 'Something went wrong. Please try again.'), 'error');
-                setLoading(false);
-            } else {
+            try {
+                await addDoc(collection(db, 'orders'), orderData);
+                await notifyOwner(orderData);
                 window.location.href = `./success.html?order_id=${orderData.order_id}`;
+            } catch (err) {
+                showMsg(errMsg, '⚠ ' + (err.message || 'Something went wrong. Please try again.'), 'error');
+                setLoading(false);
             }
         }
     });
 
     /* --- Helpers --------------------------------------------- */
+    function buildOrderData(userId, email) {
+        return {
+            user_id: userId,
+            order_id: document.getElementById('order-id-field').value,
+            email: email,
+            full_name: document.getElementById('full-name').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            address: document.getElementById('address').value.trim(),
+            product: document.getElementById('product').value,
+            quantity: parseInt(document.getElementById('quantity').value),
+            delivery_date: document.getElementById('delivery-date').value,
+            instructions: document.getElementById('instructions').value.trim(),
+            created_at: document.getElementById('order-created').value,
+        };
+    }
+
     function generateOrderId() {
         return String(Math.floor(10000 + Math.random() * 90000));
+    }
+
+    async function notifyOwner(orderData) {
+        try {
+            await fetch(MAKE_WEBHOOK_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(orderData),
+            });
+        } catch (err) {
+            // Webhook failure should not block the order — silently ignore
+            console.warn('Webhook notification failed:', err);
+        }
     }
 
     function setLoading(loading) {

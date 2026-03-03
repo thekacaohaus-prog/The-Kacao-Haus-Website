@@ -1,12 +1,18 @@
 /**
  * ============================================================
- *  THE KACAO HAUS — Dashboard Page Script
+ *  THE KACAO HAUS — Dashboard Page Script (Firebase)
  *  js/dashboard.js
  * ============================================================
  */
 
-import { supabase } from '../js/supabase-config.js';
+import { db } from '../js/firebase-config.js';
 import { requireAuth, updateNavbar } from '../auth/auth.js';
+import {
+  collection,
+  query,
+  where,
+  getDocs,
+} from 'https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   /* --- Protect page ---------------------------------------- */
@@ -17,29 +23,35 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const user = session.user;
 
-  /* --- Show user avatar / email ---------------------------- */
+  /* --- Show user avatar / name ---------------------------- */
   const avatarEl = document.getElementById('user-avatar');
   const userEmail = document.getElementById('user-email');
   const orderCount = document.getElementById('order-count');
 
-  if (avatarEl) avatarEl.textContent = user.email.charAt(0).toUpperCase();
-  if (userEmail) userEmail.textContent = user.email;
+  // Use displayName if available, otherwise fall back to the part before @ in the email
+  const displayName = user.displayName || user.email.split('@')[0];
+  const avatarLetter = displayName.charAt(0).toUpperCase();
 
-  /* --- Fetch orders for this user -------------------------- */
+  if (avatarEl) avatarEl.textContent = avatarLetter;
+  if (userEmail) userEmail.textContent = displayName;
+
+  /* --- Fetch orders for this user from Firestore ----------- */
   const tableBody = document.getElementById('orders-body');
   const emptyState = document.getElementById('empty-state');
   const skeleton = document.getElementById('skeleton-rows');
 
-  const { data: orders, error } = await supabase
-    .from('orders')
-    .select('*')
-    .eq('user_id', user.id)
-    .order('created_at', { ascending: false });
-
-  /* Hide skeleton */
-  if (skeleton) skeleton.remove();
-
-  if (error) {
+  let orders = [];
+  try {
+    const q = query(
+      collection(db, 'orders'),
+      where('user_id', '==', user.uid),
+    );
+    const snapshot = await getDocs(q);
+    orders = snapshot.docs.map(doc => doc.data());
+    // Sort by created_at descending (newest first) in JS to avoid composite index
+    orders.sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
+  } catch (err) {
+    if (skeleton) skeleton.remove();
     tableBody.innerHTML = `
       <tr><td colspan="6" style="text-align:center;padding:40px;color:#C0392B;">
         ⚠ Could not load orders. Please refresh the page.
@@ -47,9 +59,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     return;
   }
 
+  /* Hide skeleton */
+  if (skeleton) skeleton.remove();
+
   if (orderCount) orderCount.textContent = orders.length;
 
-  if (!orders || orders.length === 0) {
+  if (orders.length === 0) {
     if (emptyState) emptyState.style.display = 'block';
     if (tableBody) tableBody.closest('.orders-table-wrap').style.display = 'none';
     return;

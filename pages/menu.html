@@ -361,7 +361,7 @@
     <!-- ========== NAVBAR ========== -->
     <nav class="navbar" role="navigation" aria-label="Main navigation">
         <a href="../index.html" class="navbar__brand">
-            <img src="../images/logo.png" alt="Logo" style="width:32px;height:32px;object-fit:contain;" />
+            <img src="../images/logo.png" alt="Logo" style="width:60px;height:60px;object-fit:contain;" />
             The <span>Kacao</span> Haus
         </a>
 
@@ -372,6 +372,7 @@
         <ul class="navbar__links" id="nav-links">
             <li><a href="../index.html">Home</a></li>
             <li><a href="menu.html" class="btn-nav-primary" style="background:var(--accent);">Menu</a></li>
+            <li><a href="about.html">About Us</a></li>
             <li><a href="order.html" id="nav-order">Order</a></li>
             <li><a href="dashboard.html" id="nav-dashboard" style="display:none">My Orders</a></li>
             <li><a href="login.html" id="nav-login" class="btn-nav-primary">Login</a></li>
@@ -393,9 +394,9 @@
     <div class="menu-nav">
         <div class="menu-nav__inner">
             <a href="#brownies" class="menu-pill active">🍫 Brownies</a>
-            <a href="#cakes" class="menu-pill">🎂 Custom Cakes</a>
-            <a href="#brookies" class="menu-pill">🍪 Brookies</a>
-            <a href="#cookies" class="menu-pill">🍪 Cookies</a>
+            <a href="#cakes" class="menu-pill">🎂 Customised Cakes</a>
+            <a href="#brookies" class="menu-pill">🍪 Brookie</a>
+            <a href="#cookies" class="menu-pill">🍫 Chocolate Cake Tub</a>
         </div>
     </div>
 
@@ -411,12 +412,13 @@
                     <h2>Brownies</h2>
                     <p>
                         Our signature brownies are dense, fudgy, and deeply chocolatey — never cakey.
-                        Made with premium dark Belgian chocolate, real butter, and farm eggs.
+                        Made with premium dark Belgian chocolate, real butter, and the finest eggless ingredients.
                         Baked fresh to order so every bite is as good as it gets.
                     </p>
                     <div class="badge-row">
                         <span class="tag tag--bestseller">⭐ Bestseller</span>
                         <span class="tag tag--veg">🌿 Vegetarian</span>
+                        <span class="tag tag--new">🍀 100% Eggless</span>
                     </div>
                 </div>
 
@@ -447,28 +449,11 @@
                         </div>
                     </article>
 
-                    <!-- Nutella Swirl Brownie -->
-                    <article class="item-card fade-in">
-                        <div class="item-card__thumb thumb--brownie">🌀</div>
-                        <div class="item-card__body">
-                            <div class="item-card__name">Nutella Swirl Brownie</div>
-                            <div class="item-card__desc">
-                                Our fudge brownie base with generous swirls of Nutella folded in before baking.
-                                Creates pockets of hazelnut richness in every slice. A certified crowd-pleaser.
-                            </div>
-                            <div class="item-card__meta">
-                                <div>
-                                    <div class="item-card__price">From ₹200</div>
-                                    <div class="item-card__size">Per piece · Box of 4 / 6 / 9</div>
-                                </div>
-                                <a href="order.html" class="item-card__order">Order →</a>
-                            </div>
-                        </div>
-                    </article>
-
                     <!-- Walnut Brownie -->
                     <article class="item-card fade-in">
-                        <div class="item-card__thumb thumb--brownie">🥜</div>
+                        <div class="item-card__thumb thumb--brownie" style="padding:0;overflow:hidden;"><img
+                                src="../images/Choco Walnut Brownie.png" alt="Choco Walnut Brownie"
+                                style="width:100%;height:100%;object-fit:cover;display:block;" /></div>
                         <div class="item-card__body">
                             <div class="item-card__name">Walnut Brownie</div>
                             <div class="item-card__desc">
@@ -486,37 +471,13 @@
                         </div>
                     </article>
 
-                    <!-- Cheesecake Brownie -->
-                    <article class="item-card fade-in">
-                        <div class="item-card__badges"
-                            style="position:relative; top:auto; left:auto; margin-bottom:8px;">
-                            <span class="tag tag--new">✨ New</span>
-                        </div>
-                        <div class="item-card__thumb thumb--brownie"
-                            style="border-radius: var(--radius-md) var(--radius-md) 0 0;">🧀</div>
-                        <div class="item-card__body">
-                            <div class="item-card__name">Cheesecake Brownie</div>
-                            <div class="item-card__desc">
-                                A silky, tangy cream cheese layer marbled into our dark chocolate fudge brownie.
-                                Two textures, two flavours — one unforgettable bite.
-                                Perfect for birthday boxes.
-                            </div>
-                            <div class="item-card__meta">
-                                <div>
-                                    <div class="item-card__price">From ₹220</div>
-                                    <div class="item-card__size">Per piece · Box of 4 / 6</div>
-                                </div>
-                                <a href="order.html" class="item-card__order">Order →</a>
-                            </div>
-                        </div>
-                    </article>
-
                 </div>
 
                 <div class="menu-note fade-in">
                     <strong>📦 Packaging:</strong> All brownies are individually wrapped and packed in our branded kraft
                     box.
-                    Minimum order: 4 pieces. Custom boxes for 6 and 9 pieces available. Orders require 24–48 hrs notice.
+                    Minimum order: 4 pieces. &nbsp;|&nbsp; <strong>Box of 9 — ₹350</strong>. Orders require 24–48 hrs
+                    notice.
                 </div>
             </div>
         </section>
@@ -528,7 +489,7 @@
             <div class="container">
                 <div class="menu-section-header fade-in">
                     <span class="icon">🎂</span>
-                    <h2>Custom Cakes</h2>
+                    <h2>Customised Cakes</h2>
                     <p>
                         From intimate birthday cakes to grand celebration tiers — every cake from The Kacao Haus is made
                         to order and made to your vision.
@@ -651,7 +612,7 @@
             <div class="container">
                 <div class="menu-section-header fade-in">
                     <span class="icon">🍪</span>
-                    <h2>Brookies</h2>
+                    <h2>Brookie</h2>
                     <p>
                         The ultimate hybrid dessert. A thick, chewy chocolate chip cookie dough sits perfectly atop our
                         dense fudge brownie batter — baked together into one irresistible square.
@@ -744,7 +705,7 @@
             <div class="container">
                 <div class="menu-section-header fade-in">
                     <span class="icon">🍪</span>
-                    <h2>Cookies</h2>
+                    <h2>Chocolate Cake Tub</h2>
                     <p>
                         Crispy golden edges. Thick, soft centres. Real butter. Zero shortcuts.
                         Our cookies are baked fresh — never pre-baked and stored. They arrive exactly as they should:
@@ -892,6 +853,55 @@
                     <strong>🕐 Freshness Guarantee:</strong> All cookies are baked and dispatched on the same day.
                     We do not store pre-baked products. Best enjoyed within 3 days of delivery when stored in an
                     airtight container.
+                </div>
+            </div>
+        </section>
+
+        <!-- ========== CUSTOMISATION NOTICE ========== -->
+        <section style="background: var(--cream); padding: 56px 24px;">
+            <div class="container">
+                <div class="fade-in" style="
+                    background: linear-gradient(135deg, #FFF8EE 0%, #FFF3E0 100%);
+                    border: 2px solid #C0853A;
+                    border-radius: 16px;
+                    padding: 36px 40px;
+                    display: flex;
+                    gap: 24px;
+                    align-items: flex-start;
+                    max-width: 860px;
+                    margin: 0 auto;
+                    box-shadow: 0 4px 24px rgba(192,133,58,0.10);
+                ">
+                    <div style="font-size: 2.4rem; flex-shrink: 0; margin-top: 2px;">✏️</div>
+                    <div>
+                        <p style="
+                            font-family: 'Playfair Display', serif;
+                            font-size: 1.25rem;
+                            font-weight: 700;
+                            color: var(--brown-dark);
+                            margin-bottom: 10px;
+                        ">Have a Customisation in Mind?</p>
+                        <p style="font-size: 0.97rem; color: #5C3A00; line-height: 1.8; margin-bottom: 14px;">
+                            For any customisation on <strong>Brownies, Cakes, Brookies</strong> or <strong>Chocolate
+                                Cake Tubs</strong> —
+                            please <strong>strictly mention your requirements</strong> in the
+                            <strong>"Special Instructions"</strong> box when placing your order.
+                        </p>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            <span
+                                style="background:#FDE68A;color:#78350F;padding:5px 14px;border-radius:50px;font-size:0.82rem;font-weight:700;">🍫
+                                Brownies</span>
+                            <span
+                                style="background:#FDE68A;color:#78350F;padding:5px 14px;border-radius:50px;font-size:0.82rem;font-weight:700;">🎂
+                                Cakes</span>
+                            <span
+                                style="background:#FDE68A;color:#78350F;padding:5px 14px;border-radius:50px;font-size:0.82rem;font-weight:700;">🍪
+                                Brookies</span>
+                            <span
+                                style="background:#FDE68A;color:#78350F;padding:5px 14px;border-radius:50px;font-size:0.82rem;font-weight:700;">🫙
+                                Chocolate Cake Tubs</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
